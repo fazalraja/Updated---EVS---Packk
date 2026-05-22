@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <!-- Background Card -->
+  <defs>
+    <linearGradient id="bodyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffedd5"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#7c2d12" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" rx="20" fill="url(#bodyBg)"/>
+
+  <!-- Decorative sun burst in corner -->
+  <circle cx="400" cy="0" r="100" fill="#fde047" opacity="0.4"/>
+  <circle cx="400" cy="0" r="70" fill="#fde047" opacity="0.6"/>
+
+  <!-- Character -->
+  <g transform="translate(200, 160)" filter="url(#softShadow)">
+    <!-- Body/Shirt -->
+    <path d="M-30,50 L30,50 L20,90 L-20,90 Z" fill="#3b82f6" rx="5"/>
+    <rect x="-15" y="90" width="10" height="30" fill="#fbbf24" rx="3"/>
+    <rect x="5" y="90" width="10" height="30" fill="#fbbf24" rx="3"/>
+    
+    <!-- Neck -->
+    <rect x="-10" y="35" width="20" height="20" fill="#fed7aa" rx="2"/>
+    
+    <!-- Head -->
+    <circle cx="0" cy="0" r="45" fill="#fdb885"/>
+    
+    <!-- Hair -->
+    <path d="M-48,-10 C-45,-40 -20,-55 0,-50 C20,-55 45,-40 48,-10 C35,-30 20,-35 0,-30 C-20,-35 -35,-30 -48,-10 Z" fill="#78350f"/>
+    <!-- Cute hair tuft -->
+    <path d="M-10,-48 Q0,-65 10,-48 Z" fill="#78350f"/>
+
+    <!-- Eyes -->
+    <ellipse cx="-15" cy="-2" rx="4" ry="6" fill="#1e293b"/>
+    <ellipse cx="15" cy="-2" rx="4" ry="6" fill="#1e293b"/>
+    <circle cx="-16" cy="-4" r="1.5" fill="#ffffff"/>
+    <circle cx="14" cy="-4" r="1.5" fill="#ffffff"/>
+    
+    <!-- Cheeks -->
+    <circle cx="-25" cy="8" r="6" fill="#ef4444" opacity="0.4"/>
+    <circle cx="25" cy="8" r="6" fill="#ef4444" opacity="0.4"/>
+    
+    <!-- Smile -->
+    <path d="M-8,12 Q0,22 8,12" stroke="#7c2d12" stroke-width="3" fill="none" stroke-linecap="round"/>
+    
+    <!-- Ears -->
+    <circle cx="-47" cy="0" r="8" fill="#fdb885"/>
+    <circle cx="47" cy="0" r="8" fill="#fdb885"/>
+    
+    <!-- Waving Arms -->
+    <!-- Left arm down -->
+    <path d="M-30,55 Q-55,70 -45,85" stroke="#3b82f6" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <circle cx="-43" cy="88" r="8" fill="#fdb885"/>
+    <!-- Right arm waving up -->
+    <path d="M30,55 Q55,30 45,10" stroke="#3b82f6" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <circle cx="43" cy="7" r="8" fill="#fdb885"/>
+  </g>
+
+  <!-- Colorful Body Labels for Kids -->
+  <!-- Hair Label -->
+  <g transform="translate(60, 60)">
+    <rect x="-10" y="-12" width="65" height="24" rx="12" fill="#ec4899" filter="url(#softShadow)"/>
+    <text x="22" y="5" fill="#ffffff" font-family="'Fredoka', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">HAIR</text>
+    <path d="M55,0 L90,40" stroke="#ec4899" stroke-width="2" stroke-dasharray="3,3" fill="none"/>
+    <circle cx="90" cy="40" r="4" fill="#ec4899"/>
+  </g>
+
+  <!-- Eyes Label -->
+  <g transform="translate(340, 100)">
+    <rect x="-55" y="-12" width="65" height="24" rx="12" fill="#10b981" filter="url(#softShadow)"/>
+    <text x="-22" y="5" fill="#ffffff" font-family="'Fredoka', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">EYES</text>
+    <path d="M-55,0 L-125,55" stroke="#10b981" stroke-width="2" stroke-dasharray="3,3" fill="none"/>
+    <circle cx="-125" cy="55" r="4" fill="#10b981"/>
+  </g>
+
+  <!-- Hands Label -->
+  <g transform="translate(340, 190)">
+    <rect x="-55" y="-12" width="65" height="24" rx="12" fill="#f59e0b" filter="url(#softShadow)"/>
+    <text x="-22" y="5" fill="#ffffff" font-family="'Fredoka', sans-serif" font-size="12" font-weight="bold" text-anchor="middle">HAND</text>
+    <path d="M-55,0 L-95,-20" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3,3" fill="none"/>
+    <circle cx="-95" cy="-20" r="4" fill="#f59e0b"/>
+  </g>
+
+  <!-- Sparkles -->
+  <path d="M30,120 L35,110 L40,120 L50,125 L40,130 L35,140 L30,130 L20,125 Z" fill="#fde047"/>
+  <path d="M120,40 L123,35 L126,40 L132,43 L126,46 L123,52 L120,46 L114,43 Z" fill="#fde047"/>
+</svg>

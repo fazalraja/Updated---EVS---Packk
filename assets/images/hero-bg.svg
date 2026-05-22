@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" width="100%" height="100%" preserveAspectRatio="none">
+  <!-- Sky Gradient -->
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8ce0ff"/>
+      <stop offset="60%" stop-color="#bcefff"/>
+      <stop offset="100%" stop-color="#e8faff"/>
+    </linearGradient>
+    
+    <!-- Sun Gradient -->
+    <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff677"/>
+      <stop offset="70%" stop-color="#ffb703"/>
+      <stop offset="100%" stop-color="#fb8500"/>
+    </radialGradient>
+    
+    <!-- Hill Gradients -->
+    <linearGradient id="hillGradBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a3b18a"/>
+      <stop offset="100%" stop-color="#588157"/>
+    </linearGradient>
+    <linearGradient id="hillGradFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#52b788"/>
+      <stop offset="100%" stop-color="#2d6a4f"/>
+    </linearGradient>
+    
+    <!-- Cloud Filter for Softness -->
+    <filter id="cloudShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#006688" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <!-- Sky Background -->
+  <rect width="1440" height="600" fill="url(#skyGrad)"/>
+
+  <!-- Glowing Rays from Sun -->
+  <circle cx="1300" cy="120" r="280" fill="#ffb703" opacity="0.05"/>
+  <circle cx="1300" cy="120" r="180" fill="#ffb703" opacity="0.08"/>
+
+  <!-- Playful Sun -->
+  <g transform="translate(1300, 120)">
+    <!-- Sun Rays -->
+    <path d="M-60,0 L-90,-10 L-60,-20 L-80,-45 L-50,-40 L-60,-70 L-35,-55 L-30,-85 L-10,-60 L0,-90 L10,-60 L30,-85 L35,-55 L60,-70 L50,-40 L80,-45 L60,-20 L90,-10 L60,0 L80,25 L50,20 L60,50 L35,35 L30,65 L10,40 L0,70 L-10,40 L-30,65 L-35,35 L-60,50 L-50,20 Z" fill="#ffb703" opacity="0.8"/>
+    <!-- Main Sun Body -->
+    <circle cx="0" cy="0" r="50" fill="url(#sunGrad)"/>
+    <!-- Happy Sun Face -->
+    <circle cx="-15" cy="-10" r="5" fill="#1b4332"/>
+    <circle cx="15" cy="-10" r="5" fill="#1b4332"/>
+    <path d="M-10,12 Q0,25 10,12" stroke="#1b4332" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-22" cy="-2" rx="6" ry="4" fill="#ff8a5c" opacity="0.5"/>
+    <ellipse cx="22" cy="-2" rx="6" ry="4" fill="#ff8a5c" opacity="0.5"/>
+  </g>
+
+  <!-- Wavy Background Hills -->
+  <path d="M 0 450 Q 300 350, 700 420 T 1440 380 L 1440 600 L 0 600 Z" fill="url(#hillGradBack)"/>
+
+  <!-- Floating Cute Clouds -->
+  <!-- Cloud 1 -->
+  <g transform="translate(150, 80)" filter="url(#cloudShadow)">
+    <path d="M 30 40 A 20 20 0 0 1 50 20 A 25 25 0 0 1 90 15 A 30 30 0 0 1 140 25 A 20 20 0 0 1 160 40 A 15 15 0 0 1 150 60 L 30 60 A 15 15 0 0 1 30 40 Z" fill="#ffffff" opacity="0.95"/>
+  </g>
+  <!-- Cloud 2 -->
+  <g transform="translate(750, 110)" filter="url(#cloudShadow)">
+    <path d="M 20 30 A 15 15 0 0 1 35 15 A 20 20 0 0 1 70 10 A 25 25 0 0 1 110 20 A 15 15 0 0 1 125 35 A 10 10 0 0 1 115 50 L 20 50 A 10 10 0 0 1 20 30 Z" fill="#ffffff" opacity="0.9"/>
+  </g>
+
+  <!-- Wavy Foreground Hills -->
+  <path d="M 0 500 Q 400 420, 850 490 T 1440 460 L 1440 600 L 0 600 Z" fill="url(#hillGradFront)"/>
+  
+  <!-- Little Trees on Hills -->
+  <g transform="translate(300, 410) scale(0.6)">
+    <rect x="-10" y="0" width="20" height="50" fill="#5c3d2e" rx="5"/>
+    <path d="M-30,0 L30,0 L0,-60 Z" fill="#2d6a4f"/>
+    <path d="M-25,-30 L25,-30 L0,-80 Z" fill="#3a5a40"/>
+    <circle cx="0" cy="-30" r="4" fill="#ffb703"/>
+    <circle cx="-10" cy="-10" r="3" fill="#ffb703"/>
+    <circle cx="10" cy="-20" r="3" fill="#ffb703"/>
+  </g>
+  <g transform="translate(850, 450) scale(0.8)">
+    <rect x="-8" y="0" width="16" height="40" fill="#5c3d2e" rx="4"/>
+    <circle cx="0" cy="-30" r="35" fill="#52b788"/>
+    <circle cx="-15" cy="-35" r="25" fill="#74c69d"/>
+    <circle cx="15" cy="-25" r="20" fill="#40916c"/>
+    <!-- Apples -->
+    <circle cx="-10" cy="-30" r="4" fill="#e63946"/>
+    <circle cx="10" cy="-20" r="4" fill="#e63946"/>
+    <circle cx="0" cy="-45" r="4" fill="#e63946"/>
+  </g>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <!-- Background Card -->
+  <defs>
+    <linearGradient id="plantsBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8f5e9"/>
+      <stop offset="100%" stop-color="#c8e6c9"/>
+    </linearGradient>
+    <linearGradient id="potGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d84315"/>
+      <stop offset="100%" stop-color="#8d2707"/>
+    </linearGradient>
+    <radialGradient id="flowerSun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff176"/>
+      <stop offset="100%" stop-color="#fbc02d"/>
+    </radialGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#1b5e20" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" rx="20" fill="url(#plantsBg)"/>
+
+  <!-- Sun Rays in Background -->
+  <path d="M 0 0 L 120 0 L 0 150 Z" fill="#fff9c4" opacity="0.4"/>
+  <path d="M 0 0 L 220 0 L 0 80 Z" fill="#fff9c4" opacity="0.3"/>
+
+  <!-- Potted Plant -->
+  <g transform="translate(200, 160)" filter="url(#shadow)">
+    <!-- Stem -->
+    <path d="M 0 80 Q -20 20, 0 -30 Q 20 -70, 0 -100" fill="none" stroke="#4caf50" stroke-width="12" stroke-linecap="round"/>
+    
+    <!-- Big Leaf Left -->
+    <path d="M -8 10 C -45 5, -55 -25, -5 -15 C -2 -14, -4 1, -8 10 Z" fill="#2e7d32"/>
+    <path d="M -8 10 C -25 -2, -30 -10, -5 -15" stroke="#81c784" stroke-width="2" fill="none"/>
+    <circle cx="-35" cy="-7" r="2.5" fill="#ffffff" opacity="0.4"/>
+    
+    <!-- Big Leaf Right -->
+    <path d="M 8 -40 C 45 -45, 55 -15, 5 -25 C 2 -26, 4 -38, 8 -40 Z" fill="#2e7d32"/>
+    <path d="M 8 -40 C 25 -32, 30 -25, 5 -25" stroke="#81c784" stroke-width="2" fill="none"/>
+
+    <!-- Flower Petals (Red/Pink circles) -->
+    <g transform="translate(0, -100)">
+      <!-- Petals -->
+      <circle cx="0" cy="-30" r="25" fill="#e91e63"/>
+      <circle cx="28" cy="-10" r="25" fill="#e91e63"/>
+      <circle cx="18" cy="24" r="25" fill="#e91e63"/>
+      <circle cx="-18" cy="24" r="25" fill="#e91e63"/>
+      <circle cx="-28" cy="-10" r="25" fill="#e91e63"/>
+      
+      <!-- Flower Center -->
+      <circle cx="0" cy="0" r="24" fill="url(#flowerSun)"/>
+      
+      <!-- Smiling Face on Flower -->
+      <circle cx="-7" cy="-5" r="3" fill="#311b92"/>
+      <circle cx="7" cy="-5" r="3" fill="#311b92"/>
+      <path d="M -5 4 Q 0 10, 5 4" stroke="#311b92" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="-11" cy="0" r="3" fill="#ff8a80"/>
+      <circle cx="11" cy="0" r="3" fill="#ff8a80"/>
+    </g>
+    
+    <!-- Plant Pot -->
+    <path d="M -45 60 L 45 60 L 35 120 L -35 120 Z" fill="url(#potGrad)"/>
+    <rect x="-50" y="50" width="100" height="12" rx="4" fill="#ff7043"/>
+    
+    <!-- Face on Pot -->
+    <circle cx="-12" cy="85" r="3" fill="#ffffff"/>
+    <circle cx="12" cy="85" r="3" fill="#ffffff"/>
+    <path d="M -6 95 Q 0 102, 6 95" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Little Butterflies -->
+  <g transform="translate(70, 80) scale(0.8)" filter="url(#shadow)">
+    <!-- Wings -->
+    <ellipse cx="-10" cy="-8" rx="14" ry="10" fill="#9c27b0"/>
+    <ellipse cx="10" cy="-8" rx="14" ry="10" fill="#9c27b0"/>
+    <ellipse cx="-8" cy="6" rx="10" ry="7" fill="#ba68c8"/>
+    <ellipse cx="8" cy="6" rx="10" ry="7" fill="#ba68c8"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="0" rx="3" ry="12" fill="#4a148c"/>
+    <path d="M -2 -14 Q -6 -20, -12 -18 M 2 -14 Q 6 -20, 12 -18" stroke="#4a148c" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <g transform="translate(320, 140) scale(0.6)" filter="url(#shadow)">
+    <ellipse cx="-10" cy="-8" rx="14" ry="10" fill="#ff9800"/>
+    <ellipse cx="10" cy="-8" rx="14" ry="10" fill="#ff9800"/>
+    <ellipse cx="-8" cy="6" rx="10" ry="7" fill="#ffb74d"/>
+    <ellipse cx="8" cy="6" rx="10" ry="7" fill="#ffb74d"/>
+    <ellipse cx="0" cy="0" rx="3" ry="12" fill="#e65100"/>
+  </g>
+</svg>

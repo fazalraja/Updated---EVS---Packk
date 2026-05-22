@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>True False Activity</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    font-family:'Fredoka',sans-serif;
+    background:linear-gradient(to bottom,#fff0f7,#e3f7ff);
+    padding:25px;
+}
+
+.activity-box{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    border-radius:35px;
+    padding:35px;
+    border:8px dashed #6ec6ff;
+}
+
+h1{
+    text-align:center;
+    color:#ff1493;
+    font-size:42px;
+    margin-bottom:30px;
+}
+
+.question{
+    background:#fff8fb;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:25px;
+}
+
+.question-text{
+    font-size:28px;
+    margin-bottom:18px;
+}
+
+.options{
+    display:flex;
+    gap:15px;
+}
+
+.option{
+    flex:1;
+    padding:15px;
+    border-radius:15px;
+    background:#fff;
+    border:3px solid #ddd;
+    text-align:center;
+    cursor:pointer;
+    font-size:24px;
+}
+
+.selected{
+    background:#dff4ff;
+}
+
+.correct{
+    background:#9cffb1 !important;
+}
+
+.wrong{
+    background:#ffb8b8 !important;
+}
+
+.answer{
+    margin-top:15px;
+    font-size:22px;
+    color:#2e7d32;
+    display:none;
+}
+
+button{
+    width:100%;
+    background:linear-gradient(to right,#ff9800,#ff5722);
+    color:white;
+    border:none;
+    padding:18px;
+    border-radius:18px;
+    font-size:28px;
+    cursor:pointer;
+}
+
+#score{
+    text-align:center;
+    margin-top:25px;
+    font-size:36px;
+    color:#2e7d32;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="activity-box">
+
+<h1>✅ True or False ✅</h1>
+
+<div class="question">
+
+<div class="question-text">
+1. We smell with our nose. 👃
+</div>
+
+<div class="options">
+
+<div class="option" data-correct="true">
+True ✅
+</div>
+
+<div class="option">
+False ❌
+</div>
+
+</div>
+
+<div class="answer">
+✅ Correct Answer: True
+</div>
+
+</div>
+
+
+<div class="question">
+
+<div class="question-text">
+2. We write with our legs. 🦵
+</div>
+
+<div class="options">
+
+<div class="option">
+True ✅
+</div>
+
+<div class="option" data-correct="true">
+False ❌
+</div>
+
+</div>
+
+<div class="answer">
+✅ Correct Answer: False
+</div>
+
+</div>
+
+
+<button onclick="checkTF()">🎉 Check Answers</button>
+
+<div id="score"></div>
+
+</div>
+
+<script>
+
+document.querySelectorAll('.option').forEach(option=>{
+
+    option.addEventListener('click',function(){
+
+        let siblings =
+        this.parentElement.querySelectorAll('.option');
+
+        siblings.forEach(sib=>{
+            sib.classList.remove('selected');
+        });
+
+        this.classList.add('selected');
+
+    });
+
+});
+
+function checkTF(){
+
+    let score = 0;
+
+    document.querySelectorAll('.question').forEach(question=>{
+
+        let selected = question.querySelector('.selected');
+
+        if(selected){
+
+            if(selected.dataset.correct === "true"){
+
+                selected.classList.add('correct');
+                score++;
+
+            }else{
+
+                selected.classList.add('wrong');
+
+            }
+
+        }
+
+        question.querySelector('.answer').style.display = "block";
+
+    });
+
+    document.getElementById('score').innerHTML =
+    "🏆 Your Score: " + score + " / 2";
+
+}
+
+</script>
+
+</body>
+</html>

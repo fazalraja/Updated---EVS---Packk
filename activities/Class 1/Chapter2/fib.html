@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fill In The Blanks</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    font-family:'Fredoka',sans-serif;
+    background:linear-gradient(to bottom,#fff7d6,#dff6ff);
+    padding:25px;
+}
+
+.activity-box{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    border-radius:35px;
+    padding:35px;
+    border:8px dashed #7ed957;
+}
+
+h1{
+    text-align:center;
+    color:#ff1493;
+    font-size:42px;
+    margin-bottom:30px;
+}
+
+.question{
+    background:#fffdf5;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:25px;
+}
+
+.question-text{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border-radius:15px;
+    border:3px solid #ffd1e7;
+    font-size:22px;
+}
+
+.answer{
+    margin-top:15px;
+    font-size:22px;
+    color:#2e7d32;
+    display:none;
+}
+
+button{
+    width:100%;
+    background:linear-gradient(to right,#ff9800,#ff5722);
+    color:white;
+    border:none;
+    padding:18px;
+    border-radius:18px;
+    font-size:28px;
+    cursor:pointer;
+}
+
+#score{
+    text-align:center;
+    margin-top:25px;
+    font-size:36px;
+    color:#2e7d32;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="activity-box">
+
+<h1>✏️ Fill In The Blanks ✏️</h1>
+
+<div class="question">
+
+<div class="question-text">
+1. We hear with our ________. 👂
+</div>
+
+<input type="text" data-answer="ears">
+
+<div class="answer">
+✅ Correct Answer: ears
+</div>
+
+</div>
+
+
+<div class="question">
+
+<div class="question-text">
+2. We walk with our ________. 🦵
+</div>
+
+<input type="text" data-answer="legs">
+
+<div class="answer">
+✅ Correct Answer: legs
+</div>
+
+</div>
+
+
+<button onclick="checkFIB()">🎉 Check Answers</button>
+
+<div id="score"></div>
+
+</div>
+
+<script>
+
+function checkFIB(){
+
+    let score = 0;
+
+    document.querySelectorAll('input').forEach(input=>{
+
+        let userAnswer =
+        input.value.toLowerCase().trim();
+
+        let correctAnswer =
+        input.dataset.answer.toLowerCase();
+
+        if(userAnswer === correctAnswer){
+
+            input.style.background = "#9cffb1";
+            score++;
+
+        }else{
+
+            input.style.background = "#ffb8b8";
+
+        }
+
+        input.parentElement.querySelector('.answer').style.display = "block";
+
+    });
+
+    document.getElementById('score').innerHTML =
+    "🏆 Your Score: " + score + " / 2";
+
+}
+
+</script>
+
+</body>
+</html>

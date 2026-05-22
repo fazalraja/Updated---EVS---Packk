@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVS Game Room 🧩 | Play & Learn!</title>
+  
+  <!-- Reusable Activity styling framework -->
+  <link rel="stylesheet" href="activity-template.css">
+</head>
+<body>
+
+  <!-- Fullscreen Celebration Confetti Overlay Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="activity-container">
+    
+    <!-- Game Top Header Board -->
+    <header class="game-header">
+      <div style="display: flex; gap: 10px;">
+        <a href="#" class="btn-back-home" id="backHomeBtn">
+          ⬅️ Go Home
+        </a>
+        <button class="btn-back-home" id="backMenuBtn" style="display: none; background: #fbbf24; border-color: #b45309; color: #fff;">
+          🔙 Back to Activity
+        </button>
+      </div>
+      <button class="btn-fullscreen-toggle" id="fullscreenToggleBtn" title="Toggle Fullscreen Mode">
+        🖥️ Fullscreen
+      </button>
+      </button>
+    </header>
+
+    <!-- Activity Menu Board -->
+    <section class="menu-board" id="menuBoard" style="text-align: center; margin-top: 50px;">
+      <h2 class="congrats-title">Choose an Activity! 🚀</h2>
+      <p class="congrats-subtitle" style="margin-bottom: 30px;">Pick a fun mode to play!</p>
+      
+      <div id="menuContainer" style="display: flex; flex-direction: column; gap: 15px; max-width: 300px; margin: 0 auto;">
+        <!-- Dynamic buttons will be inserted here -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Framework dependencies -->
+  <script src="activity-template.js"></script>
+  <script src="../evs-data.js"></script>
+
+  <!-- Dynamic Menu Engine -->
+  <script>
+    // Elements
+    const backHomeBtn = document.getElementById("backHomeBtn");
+    const fullscreenToggleBtn = document.getElementById("fullscreenToggleBtn");
+    const menuContainer = document.getElementById("menuContainer");
+
+    // Back Home Logic
+    backHomeBtn.addEventListener("mouseenter", playSelect);
+    backHomeBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      playSelect();
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "../index.html"; // fallback
+      }
+    });
+
+    // Dynamic Menu Builder
+    document.addEventListener("DOMContentLoaded", () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      let classId = urlParams.get("classId");
+      let chapterId = urlParams.get("chapterId");
+      
+      if (classId && chapterId && typeof evsData !== 'undefined' && evsData[classId] && evsData[classId].chapters[chapterId]) {
+        const chapter = evsData[classId].chapters[chapterId];
+        
+        chapter.activities.forEach(act => {
+          const btn = document.createElement("button");
+          btn.className = "option-card";
+          btn.style.background = act.bg || "#fdf4ff";
+          btn.style.border = `4px solid ${act.border || "#d946ef"}`;
+          btn.style.fontSize = "1.2rem";
+          btn.innerText = act.title;
+          
+          btn.addEventListener("mouseenter", playSelect);
+          btn.addEventListener("click", () => {
+            playSelect();
+            let targetUrl = act.path.startsWith('activities/') ? act.path.replace('activities/', '') : act.path;
+            window.location.href = targetUrl;
+          });
+          menuContainer.appendChild(btn);
+        });
+      } else {
+        // Fallback for direct opening without query params
+        const fallbacks = [
+          { title: "📝 MCQ Quiz", url: "Class 1/Chapter1/mcq.html", bg: "#fdf4ff", border: "#d946ef" },
+          { title: "✔️ True/False", url: "Class 1/Chapter1/tf.html", bg: "#ecfdf5", border: "#10b981" },
+          { title: "🔤 Fill in Blanks", url: "Class 1/Chapter1/fib.html", bg: "#fff7ed", border: "#f97316" },
+          { title: "🔗 Match The Following", url: "Class 1/Chapter1/mtf.html", bg: "#e0e7ff", border: "#4f46e5" }
+        ];
+
+        fallbacks.forEach(act => {
+          const btn = document.createElement("button");
+          btn.className = "option-card";
+          btn.style.background = act.bg;
+          btn.style.border = `4px solid ${act.border}`;
+          btn.style.fontSize = "1.2rem";
+          btn.innerText = act.title;
+          
+          btn.addEventListener("mouseenter", playSelect);
+          btn.addEventListener("click", () => {
+            playSelect();
+            window.location.href = act.url;
+          });
+          menuContainer.appendChild(btn);
+        });
+      }
+    });
+
+    // Fullscreen Logic
+    fullscreenToggleBtn.addEventListener("mouseenter", playSelect);
+    fullscreenToggleBtn.addEventListener("click", () => {
+      playSelect();
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().then(() => {
+          fullscreenToggleBtn.innerHTML = "📴 Exit Fullscreen";
+        }).catch(e => console.warn(e));
+      } else {
+        document.exitFullscreen();
+        fullscreenToggleBtn.innerHTML = "🖥️ Fullscreen";
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      fullscreenToggleBtn.innerHTML = !document.fullscreenElement ? "🖥️ Fullscreen" : "📴 Exit Fullscreen";
+    });
+  </script>
+</body>
+</html>
