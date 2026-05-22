@@ -1,0 +1,2 @@
+Placeholder EVS Video File.
+This file will be loaded by index.html. If it fails to play because it's a placeholder, our script.js will instantly render a gorgeous, simulated animated kids cartoon about the human body using HTML5 canvas and animated SVGs!

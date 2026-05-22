@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <!-- Background Card -->
+  <defs>
+    <linearGradient id="earthBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#166534" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" rx="20" fill="url(#earthBg)"/>
+
+  <!-- Sparkles/Stars in sky -->
+  <path d="M 60 40 L 63 35 L 66 40 L 72 43 L 66 46 L 63 52 L 60 46 L 54 43 Z" fill="#22c55e" opacity="0.6"/>
+  <path d="M 330 220 L 333 215 L 336 220 L 342 223 L 336 226 L 333 232 L 330 226 L 324 223 Z" fill="#22c55e" opacity="0.6"/>
+
+  <!-- Leaf Wreath behind Earth -->
+  <g transform="translate(200, 150)" opacity="0.7">
+    <path d="M -90 50 C -120 -20, -70 -100, 0 -110 C 70 -100, 120 -20, 90 50" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round"/>
+    
+    <!-- Leaves -->
+    <path d="M -90 20 C -110 20, -110 0, -90 10 C -90 10, -95 18, -90 20" fill="#22c55e"/>
+    <path d="M -95 -30 C -115 -35, -105 -50, -90 -40" fill="#22c55e"/>
+    <path d="M -50 -85 C -65 -100, -50 -115, -40 -95" fill="#22c55e"/>
+    <path d="M 40 -95 C 50 -115, 65 -100, 50 -85" fill="#22c55e"/>
+    <path d="M 90 -40 C 105 -50, 115 -35, 95 -30" fill="#22c55e"/>
+    <path d="M 90 10 C 110 0, 110 20, 90 20" fill="#22c55e"/>
+  </g>
+
+  <!-- Happy Earth Character -->
+  <g transform="translate(200, 150)" filter="url(#softShadow)">
+    <!-- Sea Globe -->
+    <circle cx="0" cy="0" r="70" fill="#3b82f6"/>
+    
+    <!-- Clip Path to keep continents inside the globe -->
+    <clipPath id="globeClip">
+      <circle cx="0" cy="0" r="70"/>
+    </clipPath>
+    
+    <!-- Continents (Green shapes inside clip path) -->
+    <g clip-path="url(#globeClip)">
+      <!-- North America-ish -->
+      <path d="M -60 -50 Q -30 -60, -20 -40 T -40 0 T -65 -20 Z" fill="#22c55e"/>
+      <!-- South America-ish -->
+      <path d="M -45 5 Q -25 5, -30 35 T -45 65 Q -55 60, -50 40 Z" fill="#22c55e"/>
+      <!-- Eurasia / Africa -->
+      <path d="M 10 -65 Q 40 -60, 55 -40 T 40 5 T 10 -20 Z" fill="#22c55e"/>
+      <path d="M 5 -10 Q 25 -10, 35 15 T 20 50 Q -5 45, 0 20 Z" fill="#22c55e"/>
+      <path d="M 45 10 Q 60 15, 65 30 T 40 40 Z" fill="#22c55e"/>
+    </g>
+    
+    <!-- Shimmer Overlay (3D roundness effect) -->
+    <circle cx="0" cy="0" r="70" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.3"/>
+    <path d="M -45 -45 A 70 70 0 0 1 45 -45" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+    
+    <!-- Smiling Face -->
+    <!-- Eyes -->
+    <ellipse cx="-16" cy="-5" rx="5" ry="7" fill="#1e293b"/>
+    <ellipse cx="16" cy="-5" rx="5" ry="7" fill="#1e293b"/>
+    <circle cx="-17" cy="-7" r="1.8" fill="#ffffff"/>
+    <circle cx="15" cy="-7" r="1.8" fill="#ffffff"/>
+    
+    <!-- Cheeks -->
+    <circle cx="-25" cy="5" r="5" fill="#f43f5e" opacity="0.6"/>
+    <circle cx="25" cy="5" r="5" fill="#f43f5e" opacity="0.6"/>
+    
+    <!-- Cute open-mouth Smile -->
+    <path d="M -10 8 Q 0 22, 10 8 Z" fill="#e11d48"/>
+    <path d="M -10 8 Q 0 22, 10 8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    
+    <!-- Little Heart in hands (simulated hugging the environment) -->
+    <path d="M 0 54 C -3 51, -8 51, -8 56 C -8 61, 0 66, 0 66 C 0 66, 8 61, 8 56 C 8 51, 3 51, 0 54 Z" fill="#ef4444"/>
+  </g>
+</svg>

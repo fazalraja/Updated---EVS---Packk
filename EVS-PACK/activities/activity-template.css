@@ -1,0 +1,355 @@
+/* ==========================================================================
+   EVS QUIZ ACTIVITY - CORE GAME THEME CSS
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-forest: #2d6a4f;
+  --color-grass: #52b788;
+  --color-mint: #d8f3dc;
+  --color-sun: #ffb703;
+  --color-orange: #fb8500;
+  --color-sky-light: #e0f2fe;
+  --color-sky-dark: #bae6fd;
+  --color-dark: #1b4332;
+  --color-white: #ffffff;
+  --color-red: #ef4444;
+  --color-blue: #3b82f6;
+  
+  --font-kids: 'Fredoka', sans-serif;
+  --border-thick: 4px solid var(--color-dark);
+  --shadow-flat: 0 8px 0 rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 12px 0 rgba(0, 0, 0, 0.12);
+  --transition-fun: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-kids);
+  background: radial-gradient(circle at top, var(--color-sky-light) 0%, var(--color-mint) 100%);
+  background-attachment: fixed;
+  color: var(--color-dark);
+  min-height: 100vh;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.activity-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   GAME HEADER & SIGNPOSTS
+   ========================================================================== */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 10;
+}
+
+.btn-back-home {
+  font-family: var(--font-kids);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-white);
+  background: var(--color-orange);
+  border: var(--border-thick);
+  border-radius: 18px;
+  padding: 12px 20px;
+  cursor: pointer;
+  box-shadow: var(--shadow-flat);
+  transition: var(--transition-fun);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.btn-back-home:hover {
+  transform: translateY(-4px) rotate(-2deg);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-back-home:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+}
+
+.btn-fullscreen-toggle {
+  font-family: var(--font-kids);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-white);
+  background: var(--color-blue);
+  border: var(--border-thick);
+  border-radius: 18px;
+  padding: 12px 20px;
+  cursor: pointer;
+  box-shadow: var(--shadow-flat);
+  transition: var(--transition-fun);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-fullscreen-toggle:hover {
+  transform: translateY(-4px) rotate(2deg);
+  box-shadow: var(--shadow-hover);
+  background: #2563eb;
+}
+
+.btn-fullscreen-toggle:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+}
+
+.score-badge {
+  background: var(--color-sun);
+  border: var(--border-thick);
+  border-radius: 18px;
+  padding: 10px 20px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-flat);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   QUIZ CHALKBOARD & BOARD GAME CARDS
+   ========================================================================== */
+.quiz-board {
+  background: var(--color-white);
+  border: var(--border-thick);
+  border-radius: 32px;
+  padding: 30px;
+  box-shadow: 0 15px 0 rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+  z-index: 10;
+  margin-bottom: 30px;
+}
+
+.progress-tube {
+  width: 100%;
+  height: 18px;
+  background: #e5e7eb;
+  border: 3px solid var(--color-dark);
+  border-radius: 20px;
+  margin-bottom: 25px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-grass) 0%, #13a86c 100%);
+  border-radius: 20px;
+  transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.question-text {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  text-align: center;
+  margin-bottom: 30px;
+  line-height: 1.3;
+}
+
+/* Graphic for Question Center */
+.question-graphic-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.question-graphic-container img {
+  width: 180px;
+  height: 180px;
+  border: var(--border-thick);
+  border-radius: 24px;
+  background: var(--color-sky-light);
+  padding: 10px;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.06);
+}
+
+/* Option Button Grids */
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.option-card {
+  font-family: var(--font-kids);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  background: var(--color-white);
+  border: var(--border-thick);
+  border-radius: 20px;
+  padding: 22px 15px;
+  cursor: pointer;
+  box-shadow: var(--shadow-flat);
+  transition: var(--transition-fun);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.option-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  background: var(--color-sky-light);
+  border-color: var(--color-blue);
+}
+
+.option-card:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+}
+
+/* Correct/Incorrect Option States */
+.option-card.correct {
+  background: #a7f3d0 !important;
+  border-color: #059669 !important;
+  color: #047857 !important;
+  animation: popSuccess 0.4s ease forwards;
+}
+
+.option-card.wrong {
+  background: #fecaca !important;
+  border-color: #dc2626 !important;
+  color: #b91c1c !important;
+  animation: shakeFail 0.4s ease forwards;
+}
+
+@keyframes popSuccess {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1.02); }
+}
+
+@keyframes shakeFail {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+/* ==========================================================================
+   CONGRATULATIONS CELEBRATION SHEET
+   ========================================================================== */
+.congrats-board {
+  text-align: center;
+  padding: 40px 20px;
+  display: none; /* Controlled by JS */
+  animation: scaleBounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes scaleBounce {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.congrats-trophy {
+  font-size: 5rem;
+  margin-bottom: 20px;
+  display: inline-block;
+  animation: spinTrophy 2s infinite ease-in-out;
+}
+
+@keyframes spinTrophy {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.15) rotate(15deg); }
+}
+
+.congrats-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--color-forest);
+  margin-bottom: 15px;
+}
+
+.congrats-subtitle {
+  font-size: 1.4rem;
+  color: #40916c;
+  margin-bottom: 30px;
+}
+
+.btn-game-restart {
+  font-family: var(--font-kids);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-white);
+  background: var(--color-grass);
+  border: var(--border-thick);
+  border-radius: 20px;
+  padding: 16px 32px;
+  cursor: pointer;
+  box-shadow: var(--shadow-flat);
+  transition: var(--transition-fun);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-game-restart:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-game-restart:active {
+  transform: translateY(2px);
+}
+
+/* ==========================================================================
+   CONFETTI SCREEN CANVAS
+   ========================================================================== */
+#confettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN FOR SMART BOARDS / MOBILE
+   ========================================================================== */
+@media (max-width: 600px) {
+  .options-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .question-text {
+    font-size: 1.4rem;
+  }
+  .option-card {
+    padding: 18px 10px;
+    font-size: 1.15rem;
+  }
+  .quiz-board {
+    padding: 20px;
+  }
+  .congrats-title {
+    font-size: 2.2rem;
+  }
+}

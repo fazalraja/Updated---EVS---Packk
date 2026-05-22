@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kids Activity</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Fredoka', sans-serif;
+    background:
+    linear-gradient(to bottom,#dff6ff,#fff8d9);
+    min-height:100vh;
+    overflow-x:hidden;
+    padding:25px;
+    position:relative;
+}
+
+/* Floating bubbles */
+
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.3);
+    z-index:0;
+}
+
+body::before{
+    top:-60px;
+    left:-60px;
+}
+
+body::after{
+    bottom:-60px;
+    right:-60px;
+}
+
+.activity-box{
+    max-width:1000px;
+    margin:auto;
+    background:#ffffff;
+    border-radius:35px;
+    padding:40px;
+    position:relative;
+    z-index:2;
+    border:8px dashed #ff6bb5;
+    box-shadow:
+    0 12px 40px rgba(0,0,0,0.15);
+}
+
+/* Cute heading */
+
+.heading{
+    text-align:center;
+    color:#ff1493;
+    font-size:48px;
+    margin-bottom:35px;
+    text-shadow:3px 3px 0px #ffd54f;
+}
+
+/* Question Card */
+
+.question-card{
+    background:
+    linear-gradient(to right,#fff0f7,#f7ffef);
+    border-radius:28px;
+    padding:28px;
+    margin-bottom:28px;
+    border:4px solid #ffd1ec;
+    transition:0.3s;
+    position:relative;
+    overflow:hidden;
+}
+
+.question-card:hover{
+    transform:translateY(-5px) scale(1.01);
+}
+
+.question-number{
+    position:absolute;
+    top:15px;
+    right:18px;
+    background:#ff9800;
+    color:white;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+    font-weight:bold;
+    box-shadow:0 5px 10px rgba(0,0,0,0.15);
+}
+
+.question{
+    font-size:30px;
+    color:#333;
+    margin-bottom:25px;
+    padding-right:60px;
+    line-height:1.5;
+}
+
+/* Options */
+
+.options-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.option{
+    background:white;
+    border:3px solid #d8d8d8;
+    border-radius:20px;
+    padding:18px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:24px;
+    font-weight:500;
+    position:relative;
+}
+
+.option:hover{
+    background:#fff8cc;
+    transform:scale(1.03);
+}
+
+.circle{
+    width:34px;
+    height:34px;
+    border:3px solid #5c87ff;
+    border-radius:50%;
+    flex-shrink:0;
+    transition:0.3s;
+}
+
+.selected{
+    background:#dff4ff;
+    border-color:#5c87ff;
+}
+
+.selected .circle{
+    background:#5c87ff;
+    box-shadow:0 0 10px #5c87ff;
+}
+
+.correct{
+    background:#9cffb1 !important;
+    border-color:#34c759 !important;
+}
+
+.correct .circle{
+    background:#34c759 !important;
+    border-color:#34c759 !important;
+}
+
+.wrong{
+    background:#ffb8b8 !important;
+    border-color:#ff4d4d !important;
+}
+
+.wrong .circle{
+    background:#ff4d4d !important;
+    border-color:#ff4d4d !important;
+}
+
+/* Answer Box */
+
+.answer{
+    margin-top:18px;
+    padding:14px 18px;
+    background:#eaffea;
+    border-radius:16px;
+    font-size:24px;
+    color:#2e7d32;
+    font-weight:600;
+    display:none;
+    border:2px dashed #4caf50;
+}
+
+/* Button */
+
+.button-area{
+    text-align:center;
+    margin-top:40px;
+}
+
+button{
+    background:linear-gradient(to right,#ff9800,#ff5722);
+    color:white;
+    border:none;
+    padding:18px 45px;
+    border-radius:20px;
+    font-size:28px;
+    font-family:inherit;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 8px 20px rgba(255,87,34,0.4);
+}
+
+button:hover{
+    transform:scale(1.06);
+}
+
+/* Score */
+
+#score{
+    text-align:center;
+    margin-top:30px;
+    font-size:40px;
+    color:#2e7d32;
+    font-weight:bold;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .heading{
+        font-size:32px;
+    }
+
+    .question{
+        font-size:24px;
+    }
+
+    .option{
+        font-size:20px;
+    }
+
+    .options-grid{
+        grid-template-columns:1fr;
+    }
+
+    button{
+        width:100%;
+        font-size:24px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="activity-box">
+
+    <h1 class="heading">🌟 Tick The Correct Option 🌟</h1>
+
+
+    <!-- QUESTION 1 -->
+
+    <div class="question-card">
+
+        <div class="question-number">1</div>
+
+        <div class="question">
+            It helps us to turn. 🤸
+        </div>
+
+        <div class="options-grid">
+
+            <div class="option" data-correct="false">
+                <div class="circle"></div>
+                hands ✋
+            </div>
+
+            <div class="option" data-correct="true">
+                <div class="circle"></div>
+                neck 😊
+            </div>
+
+            <div class="option" data-correct="false">
+                <div class="circle"></div>
+                legs 🦵
+            </div>
+
+            <div class="option" data-correct="false">
+                <div class="circle"></div>
+                shoulders 💪
+            </div>
+
+        </div>
+
+        <div class="answer">
+            ✅ Correct Answer: neck
+        </div>
+
+    </div>
+
+
+
+    <!-- QUESTION 2 -->
+
+    <div class="question-card">
+
+        <div class="question-number">2</div>
+
+        <div class="question">
+            They help us to see. 👀
+        </div>
+
+        <div class="options-grid">
+
+            <div class="option" data-correct="false">
+                <div class="circle"></div>
+                nose 👃
+            </div>
+
+            <div class="option" data-correct="false">
+                <div class="circle"></div>
+                ears 👂
+            </div>
+
+            <div class="option" data-correct="true">
+                <div class="circle"></div>
+                eyes 👀
+            </div>
+
+            <div class="option" data-correct="false">
+                <div class="circle"></div>
+                skin ✋
+            </div>
+
+        </div>
+
+        <div class="answer">
+            ✅ Correct Answer: eyes
+        </div>
+
+    </div>
+
+
+
+    <!-- QUESTION 3 -->
+
+    <div class="question-card">
+
+        <div class="question-number">3</div>
+
+        <div class="question">
+            They help us to write. ✍️
+        </div>
+
+        <div class="options-grid">
+
+            <div class="option" data-correct="false">
+                <div class="circle"></div>
+                arms 💪
+            </div>
+
+            <div class="option" data-correct="false">
+                <div class="circle"></div>
+                eyes 👀
+            </div>
+
+            <div class="option" data-correct="false">
+                <div class="circle"></div>
+                head 😀
+            </div>
+
+            <div class="option" data-correct="true">
+                <div class="circle"></div>
+                hands ✋
+            </div>
+
+        </div>
+
+        <div class="answer">
+            ✅ Correct Answer: hands
+        </div>
+
+    </div>
+
+
+
+    <!-- QUESTION 4 -->
+
+    <div class="question-card">
+
+        <div class="question-number">4</div>
+
+        <div class="question">
+            It helps us to smell. 👃
+        </div>
+
+        <div class="options-grid">
+
+            <div class="option" data-correct="false">
+                <div class="circle"></div>
+                ears 👂
+            </div>
+
+            <div class="option" data-correct="true">
+                <div class="circle"></div>
+                nose 👃
+            </div>
+
+            <div class="option" data-correct="false">
+                <div class="circle"></div>
+                skin ✋
+            </div>
+
+            <div class="option" data-correct="false">
+                <div class="circle"></div>
+                tongue 👅
+            </div>
+
+        </div>
+
+        <div class="answer">
+            ✅ Correct Answer: nose
+        </div>
+
+    </div>
+
+
+
+    <!-- BUTTON -->
+
+    <div class="button-area">
+        <button onclick="checkAnswers()">🎉 Check My Answers</button>
+    </div>
+
+    <div id="score"></div>
+
+</div>
+
+
+
+<script>
+
+let options = document.querySelectorAll('.option');
+
+options.forEach(option=>{
+
+    option.addEventListener('click',function(){
+
+        let card = this.closest('.question-card');
+        let allOptions = card.querySelectorAll('.option');
+
+        allOptions.forEach(opt=>{
+            opt.classList.remove('selected');
+        });
+
+        this.classList.add('selected');
+
+    });
+
+});
+
+
+
+function checkAnswers(){
+
+    let score = 0;
+
+    document.querySelectorAll('.question-card').forEach(card=>{
+
+        let selected = card.querySelector('.selected');
+
+        if(selected){
+
+            if(selected.dataset.correct === "true"){
+
+                selected.classList.add('correct');
+                score++;
+
+            }else{
+
+                selected.classList.add('wrong');
+
+            }
+
+        }
+
+    });
+
+
+    // SHOW ANSWERS
+
+    document.querySelectorAll('.answer').forEach(answer=>{
+        answer.style.display = "block";
+    });
+
+
+    document.getElementById('score').innerHTML =
+    "🏆 Your Score: " + score + " / 4";
+
+}
+
+</script>
+
+</body>
+</html>
